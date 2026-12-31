@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pulse — Your desktop, alive.</title>
 <meta name="description" content="Pulse replaces your taskbar with a physics-animated notch and dock for Windows and Linux. Music, calendar, shelf and your real pinned apps — free, open source, no telemetry.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#101010">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -14,280 +14,187 @@
 <meta property="og:image" content="assets/banner-social.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --vio:#a78bfa; --vio2:#8b5cf6; --vio-deep:#6d28d9; --lav:#c4b5fd; --pink:#e879f9;
-  --bg:#000000; --panel:#07070d; --panel2:#0b0b14;
-  --line:rgba(255,255,255,.13); --line-soft:rgba(255,255,255,.08);
-  --txt:#ffffff; --mut:#a7a7b3; --mut2:#7c7c89;
-  --grad:linear-gradient(94deg,#c4b5fd 0%,#a78bfa 48%,#e879f9 105%);
+  --ink:#101010; --ink2:#161616; --ink3:#1c1c1c;
+  --paper:#ececea; --paper2:#e2e2df;
+  --green:#22c46a; --green-d:#128a45; --lime:#9be15d;
+  --txt-d:#f4f4f2; --mut-d:#a3a3a0; --mut-d2:#767672;
+  --txt-l:#131311; --mut-l:#5c5c58;
+  --line-d:rgba(255,255,255,.12); --line-l:rgba(0,0,0,.12);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{background:#000;scroll-behavior:smooth}
-body{
-  background:var(--bg);color:var(--txt);
-  font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
-::selection{background:var(--vio2);color:#fff}
+html{scroll-behavior:smooth;background:#000}
+body{background:var(--ink);color:var(--txt-d);font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--green);color:#04150a}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-section{scroll-margin-top:100px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:'Plus Jakarta Sans','Inter',sans-serif}
+section{scroll-margin-top:84px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em}
 
 /* ---------- nav ---------- */
 .nav{
-  position:sticky;top:0;z-index:50;
-  display:flex;align-items:center;gap:10px;
-  padding:16px 28px;
-  transition:background .3s,border-color .3s,backdrop-filter .3s;
-  border-bottom:1px solid transparent;
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;
+  padding:15px 30px;background:rgba(16,16,16,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s;
 }
-.nav.scrolled{background:rgba(0,0,0,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line-soft)}
-.nav .brand{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.nav.scrolled{border-bottom-color:var(--line-d)}
+.nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em}
 .nav .brand img{width:29px;height:29px}
-.nav .links{display:flex;gap:6px;margin:0 auto}
-.nav .links a{padding:8px 15px;border-radius:999px;font-size:14.5px;color:var(--mut);font-weight:500;transition:.25s}
-.nav .links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav .links{display:flex;gap:4px;margin-left:auto}
+.nav .links a{padding:8px 15px;border-radius:999px;font-size:14.5px;color:var(--mut-d);font-weight:500;transition:.25s}
+.nav .links a:hover{color:#fff;background:rgba(255,255,255,.07)}
 
-/* template-style pill buttons */
+/* buttons — small caps pills (template style) */
 .btn{
-  position:relative;display:inline-flex;align-items:center;gap:14px;
-  font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;
-  padding:8px 8px 8px 24px;border-radius:999px;cursor:pointer;white-space:nowrap;
-  border:1px solid rgba(255,255,255,.32);color:#fff;
-  background:linear-gradient(90deg, rgba(255,255,255,.03) 0 58%, #7c3aed 58% 100%);
-  transition:transform .25s,box-shadow .3s,border-color .3s;
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:13px 24px;border-radius:999px;border:1px solid transparent;cursor:pointer;white-space:nowrap;
+  transition:transform .2s,background .25s,color .25s,border-color .25s;
 }
-.btn:hover{transform:translateY(-2px);border-color:rgba(196,181,253,.7);box-shadow:0 14px 40px rgba(124,58,237,.35)}
-.btn .arr{
-  width:34px;height:34px;flex:none;border-radius:50%;background:#000;color:#fff;
-  display:grid;place-items:center;
-}
-.btn .arr svg{width:16px;height:16px}
-.btn-ghost{
-  background:transparent;border-color:rgba(255,255,255,.22);text-transform:none;letter-spacing:.01em;
-  font-family:'Inter',sans-serif;font-weight:600;font-size:15px;padding:15px 26px;
-}
-.btn-ghost:hover{background:rgba(255,255,255,.06);box-shadow:none}
-.btn-sm{padding:5px 5px 5px 18px;font-size:12.5px}
-.btn-sm .arr{width:28px;height:28px}
-.btn-sm .arr svg{width:13px;height:13px}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-green{background:var(--green);color:#04150a}
+.btn-green:hover{background:#35d67c;transform:translateY(-2px)}
+.btn-outline{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.06);transform:translateY(-2px)}
+.btn-dark-o{background:transparent;border-color:rgba(0,0,0,.45);color:var(--txt-l)}
+.btn-dark-o:hover{border-color:#000;background:rgba(0,0,0,.05)}
 
-/* ---------- hero ---------- */
-.hero{position:relative;text-align:center;padding:54px 24px 84px;overflow:hidden}
-.hero::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(760px 460px at 50% -10%, rgba(124,58,237,.20), transparent 65%),
-    radial-gradient(520px 360px at 8% 30%, rgba(139,92,246,.10), transparent 60%),
-    radial-gradient(520px 360px at 92% 34%, rgba(232,121,249,.08), transparent 60%);
+/* ---------- hero (dark) ---------- */
+.hero{background:var(--ink);padding:64px 0 84px}
+.hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:600;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--green);
 }
-.hero>*{position:relative;z-index:1}
-.mini-brand{
-  font-size:13px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#d8d8e0;
-  display:flex;align-items:center;justify-content:center;gap:12px;
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--green)}
+.hero h1{font-size:clamp(44px,5.6vw,76px);line-height:1.04;margin:22px 0 0;font-weight:600}
+.hero h1 .grn{color:var(--green)}
+.hero .sub{color:var(--mut-d);font-size:17.5px;line-height:1.62;max-width:480px;margin-top:22px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.trust{display:flex;gap:10px 20px;flex-wrap:wrap;margin-top:30px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut-d2)}
+.trust i{color:var(--green);font-style:normal}
+.shot-frame{
+  border-radius:14px;overflow:hidden;border:1px solid var(--line-d);
+  box-shadow:0 30px 80px rgba(0,0,0,.55);background:#000;
 }
-.mini-brand .spark{color:var(--lav);font-size:15px;letter-spacing:0}
-.glossy{
-  width:min(560px,82vw);margin:26px auto -6px;
-  mix-blend-mode:screen;animation:floaty 7s ease-in-out infinite;
-}
-@keyframes floaty{50%{transform:translateY(-12px)}}
-h1{
-  font-size:clamp(54px,9vw,108px);line-height:1.04;letter-spacing:-.03em;font-weight:600;
-  margin:18px auto 0;max-width:920px;
-}
-h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
-.hero p.sub{color:var(--mut);font-size:clamp(16px,2.1vw,19px);line-height:1.6;max-width:620px;margin:26px auto 0}
-.hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
-.trust{
-  display:flex;gap:10px 22px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:36px;
-  font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mut2);
-}
-.trust i{color:var(--vio);font-style:normal;font-size:11px}
-
-/* hero visual */
-.hero-visual{position:relative;max-width:1040px;margin:70px auto 0}
-.hero-visual .glow{
-  position:absolute;inset:-6% -3% auto;height:75%;pointer-events:none;
-  background:radial-gradient(540px 300px at 50% 42%, rgba(139,92,246,.34), transparent 70%);
-  filter:blur(12px);
-}
-.screen-frame{
-  position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(196,181,253,.25);
-  box-shadow:0 40px 120px rgba(0,0,0,.8),0 0 80px rgba(124,58,237,.18);
-}
-.screen-frame img{width:100%;height:auto;display:block}
-.chip-float{
-  position:absolute;width:300px;border-radius:16px;overflow:hidden;z-index:2;
-  border:1px solid rgba(196,181,253,.3);box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 40px rgba(124,58,237,.15);
-  will-change:transform;
-}
-.chip-float img{width:100%;display:block;background:#000}
-.chip-island{top:-42px;left:-40px;transform:rotate(-3.5deg);animation:float1 7s ease-in-out infinite}
-.chip-dock{bottom:-38px;right:-44px;transform:rotate(2.5deg);animation:float2 8s ease-in-out infinite}
-@keyframes float1{50%{transform:rotate(-3.5deg) translateY(-11px)}}
-@keyframes float2{50%{transform:rotate(2.5deg) translateY(9px)}}
+.shot-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .shot-frame{aspect-ratio:2000/1124}
+.shot-cap{color:var(--mut-d2);font-size:13px;margin-top:12px;text-align:right}
 
 /* ---------- marquee ---------- */
-.marquee{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);overflow:hidden;padding:22px 0}
-.marquee .track{display:flex;width:max-content;animation:scroll 32s linear infinite}
+.marquee{background:var(--ink2);border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);overflow:hidden;padding:16px 0}
+.marquee .track{display:flex;width:max-content;animation:scroll 30s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
-.marquee span{
-  font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
-  color:transparent;-webkit-text-stroke:1px rgba(196,181,253,.4);padding:0 24px;white-space:nowrap;
-}
-.marquee i{color:var(--vio);font-style:normal;padding:0 2px;align-self:center;font-size:12px}
+.marquee span{font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--mut-d2);padding:0 22px;white-space:nowrap}
+.marquee i{color:var(--green);font-style:normal;align-self:center;font-size:10px}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
-/* ---------- sections (template pattern: heading left, text right, hairlines) ---------- */
-.sec{padding:104px 0 0}
-.sec-head{
-  display:grid;grid-template-columns:1.1fr .9fr;gap:24px 48px;align-items:start;
-  padding-bottom:38px;border-bottom:1px solid var(--line);margin-bottom:48px;
-}
-.eyebrow{
-  font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--lav);
-  display:flex;align-items:center;gap:10px;margin-bottom:20px;
-}
-.eyebrow::before{content:"✦";color:var(--vio);font-size:13px}
-h2{font-size:clamp(38px,5.2vw,60px);letter-spacing:-.025em;line-height:1.1;font-weight:600}
-h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
-.sec-head p{color:var(--mut);font-size:16.5px;line-height:1.65;padding-top:8px}
-.sec-head p + p{margin-top:14px}
+/* ---------- section heads (template pattern) ---------- */
+.sec{padding:96px 0}
+.sec-head{display:grid;grid-template-columns:1.1fr .9fr;gap:24px 56px;align-items:start;margin-bottom:50px}
+.sec-head h2{font-size:clamp(34px,4.4vw,54px);line-height:1.1}
+.sec-head p{font-size:16.5px;line-height:1.65;padding-top:6px}
+.light{background:var(--paper);color:var(--txt-l)}
+.light .sec-head p{color:var(--mut-l)}
+.dark{background:var(--ink);color:var(--txt-d)}
+.dark .sec-head p{color:var(--mut-d)}
+.eyebrow-l{color:var(--green-d)}
+.eyebrow-l::before{background:var(--green-d)}
 
-/* features bento */
-.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
-.card{
-  background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
-  border-radius:20px;padding:30px;position:relative;overflow:hidden;
-  transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s,box-shadow .35s;
+/* numbered feature cards (light) */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{
+  background:#fff;border:1px solid var(--line-l);border-radius:14px;padding:28px;
+  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s;
 }
-.card::before{
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
-  background:radial-gradient(420px 200px at 20% 0%, rgba(139,92,246,.14), transparent 65%);
-}
-.card:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.45);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 44px rgba(124,58,237,.12)}
-.card:hover::before{opacity:1}
-.card .icon{
-  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:20px;
-  background:linear-gradient(145deg, rgba(139,92,246,.28), rgba(232,121,249,.12));
-  border:1px solid rgba(196,181,253,.3);color:var(--lav);position:relative;
-}
-.card .icon svg{width:22px;height:22px}
-.card h3{font-size:20px;letter-spacing:-.015em;font-weight:600;margin-bottom:9px;position:relative}
-.card p{color:var(--mut);font-size:15px;line-height:1.62;position:relative}
-.card .shot{margin-top:22px;border-radius:14px;overflow:hidden;border:1px solid var(--line-soft);position:relative}
-.card .shot img{width:100%;display:block}
-.c-notchs{grid-column:span 7}.c-dock{grid-column:span 5}
-.c-start{grid-column:span 4}.c-themes{grid-column:span 4}.c-ai{grid-column:span 4}
-.c-light{grid-column:span 12;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-.c-light .grow{flex:1;min-width:260px}
-.c-light .icon{margin-bottom:0}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative}
-.chips span{font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--mut);background:rgba(255,255,255,.03)}
-.chips .sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
-.cmd{font-family:ui-monospace,'SF Mono',Consolas,monospace;font-size:13px;background:#050309;border:1px solid rgba(167,139,250,.35);border-radius:8px;padding:2px 8px;color:var(--lav)}
-.mascot-box{display:flex;align-items:flex-end;gap:10px;margin-top:20px;position:relative}
-.mascot-box img{width:104px;height:auto}
-.stats{display:flex;gap:36px;flex-wrap:wrap;position:relative}
-.stats b{font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;letter-spacing:-.02em;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stats small{color:var(--mut2);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.feat:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,0,0,.10)}
+.feat .num{font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--green-d);margin-bottom:44px}
+.feat h3{font-size:19px;margin-bottom:9px}
+.feat p{color:var(--mut-l);font-size:14.5px;line-height:1.62}
+.feat .cmd{font-family:ui-monospace,'SF Mono',Consolas,monospace;font-size:12.5px;background:#101010;color:#7ee2a8;border-radius:7px;padding:2px 8px;white-space:nowrap}
 
-/* showcase */
-.show-wrap{text-align:center}
-.tabs{display:inline-flex;gap:4px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:5px}
-.tabs button{
-  border:0;background:transparent;color:var(--mut);font:600 14.5px 'Inter',sans-serif;
-  padding:10px 22px;border-radius:999px;cursor:pointer;transition:.25s;
+/* full-width screenshot blocks (dark) */
+.shot-block{margin-bottom:64px}
+.shot-block:last-child{margin-bottom:0}
+.shot-block .row-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:20px}
+.shot-block h3{font-size:clamp(24px,3vw,34px)}
+.shot-block .row-head p{color:var(--mut-d);font-size:15.5px;line-height:1.6;max-width:520px}
+.big-frame{
+  border-radius:16px;overflow:hidden;border:1px solid var(--line-d);background:#000;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
 }
-.tabs button.active{background:linear-gradient(94deg,#8b5cf6,#7c3aed);color:#fff}
-.showcase{max-width:1000px;margin:40px auto 0}
-.show-frame{
-  border-radius:20px;overflow:hidden;border:1px solid rgba(196,181,253,.25);background:#000;
-  aspect-ratio:16/8.2;display:grid;place-items:center;
-  box-shadow:0 40px 110px rgba(0,0,0,.7),0 0 70px rgba(124,58,237,.14);
-}
-.show-frame img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
-.show-frame img.fading{opacity:0}
-.show-cap{margin-top:22px;color:var(--mut);font-size:16px;line-height:1.6;max-width:580px;margin-inline:auto;min-height:52px}
+.big-frame img{width:100%;display:block}
+.big-frame.strip img{height:auto}
 
-/* install steps */
+/* install (light) */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.step{padding:34px 28px}
-.step .num{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;letter-spacing:.24em;margin-bottom:18px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.step h3{font-size:20px;margin-bottom:10px;letter-spacing:-.015em}
-.step a{color:var(--lav);font-weight:600}
+.step{background:#fff;border:1px solid var(--line-l);border-radius:14px;padding:30px;transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,0,0,.10)}
+.step .num{font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--green-d);margin-bottom:40px}
+.step h3{font-size:19px;margin-bottom:9px}
+.step p{color:var(--mut-l);font-size:14.5px;line-height:1.62}
+.step a{color:var(--green-d);font-weight:600}
 .step a:hover{text-decoration:underline}
 .linux-note{
-  margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:24px 28px;
-  display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:rgba(139,92,246,.05);
+  margin-top:18px;border:1px solid var(--line-l);border-radius:14px;padding:24px 28px;background:#fff;
+  display:flex;gap:16px;align-items:center;flex-wrap:wrap;
 }
-.linux-note p{color:var(--mut);font-size:15px;line-height:1.65;flex:1;min-width:240px}
-.linux-note a{color:var(--lav);font-weight:600;white-space:nowrap}
+.linux-note p{color:var(--mut-l);font-size:15px;line-height:1.62;flex:1;min-width:240px}
+.linux-note a{color:var(--green-d);font-weight:600;white-space:nowrap}
 .linux-note a:hover{text-decoration:underline}
 
-/* faq */
-.faq{max-width:840px;margin:0 auto}
-.faq-item{border-top:1px solid var(--line);transition:background .3s}
-.faq-item:last-child{border-bottom:1px solid var(--line)}
+/* faq (light) */
+.faq{max-width:860px}
+.faq-item{border-top:1px solid var(--line-l)}
+.faq-item:last-child{border-bottom:1px solid var(--line-l)}
 .faq-q{
   width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;
-  background:none;border:0;color:var(--txt);font:600 17px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em;
-  padding:24px 6px;cursor:pointer;text-align:left;
+  background:none;border:0;color:var(--txt-l);font:600 16.5px 'Inter',sans-serif;letter-spacing:-.01em;
+  padding:23px 4px;cursor:pointer;text-align:left;
 }
-.faq-q svg{width:19px;height:19px;color:var(--vio);flex:none;transition:transform .35s}
+.faq-q svg{width:19px;height:19px;color:var(--green-d);flex:none;transition:transform .35s}
 .faq-item.open .faq-q svg{transform:rotate(180deg)}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,1,.36,1)}
-.faq-a p{color:var(--mut);font-size:15px;line-height:1.68;padding:0 6px 24px;max-width:700px}
+.faq-a p{color:var(--mut-l);font-size:15px;line-height:1.68;padding:0 4px 24px;max-width:700px}
 
-/* final cta */
-.cta-band{
-  position:relative;margin:120px auto 0;max-width:1180px;border-radius:26px;overflow:hidden;text-align:center;
-  padding:100px 24px 90px;border:1px solid rgba(167,139,250,.3);
-  background:
-    radial-gradient(620px 340px at 50% -10%, rgba(124,58,237,.38), transparent 65%),
-    radial-gradient(420px 260px at 85% 110%, rgba(232,121,249,.16), transparent 60%),
-    linear-gradient(180deg,#0d0618,#050208);
-}
-.cta-band img.frog{width:94px;height:94px;margin:0 auto 28px;border-radius:24px;box-shadow:0 22px 60px rgba(0,0,0,.7),0 0 50px rgba(139,92,246,.35)}
-.cta-band h2{margin:0}
-.cta-band p{color:#c3bfd6;margin:20px auto 36px;max-width:540px;line-height:1.65;font-size:16.5px}
-.cta-band .fine{margin-top:20px;font-size:12.5px;color:var(--mut2);letter-spacing:.14em;text-transform:uppercase}
-.cta-inner{padding:0 24px}
+/* final cta (dark) */
+.cta{background:var(--ink);text-align:center;padding:110px 24px 100px}
+.cta img.frog{width:96px;height:96px;margin:0 auto 30px;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.cta h2{font-size:clamp(38px,5.4vw,64px);line-height:1.08}
+.cta h2 .grn{color:var(--green)}
+.cta p{color:var(--mut-d);max-width:540px;margin:20px auto 36px;line-height:1.65;font-size:16.5px}
+.cta .fine{margin-top:20px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mut-d2)}
 
-/* footer */
-footer{padding:80px 0 42px;margin-top:90px;border-top:1px solid var(--line-soft)}
-.foot-grid{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between;padding-bottom:44px;border-bottom:1px solid var(--line-soft)}
+/* footer (dark) */
+footer{background:var(--ink2);border-top:1px solid var(--line-d);padding:72px 0 40px}
+.foot-grid{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between;padding-bottom:42px;border-bottom:1px solid var(--line-d)}
 .foot-brand{max-width:300px}
-.foot-brand .brand{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:19px}
+.foot-brand .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
 .foot-brand .brand img{width:30px;height:30px}
-.foot-brand p{color:var(--mut2);font-size:13.5px;line-height:1.65;margin-top:14px}
-.foot-col h4{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mut2);margin-bottom:17px}
-.foot-col a{display:block;color:var(--mut);font-size:14.5px;padding:5px 0;transition:color .2s}
-.foot-col a:hover{color:var(--lav)}
-.foot-bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;color:var(--mut2);font-size:13px}
+.foot-brand p{color:var(--mut-d2);font-size:13.5px;line-height:1.65;margin-top:14px}
+.foot-col h4{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mut-d2);margin-bottom:17px}
+.foot-col a{display:block;color:var(--mut-d);font-size:14.5px;padding:5px 0;transition:color .2s}
+.foot-col a:hover{color:var(--green)}
+.foot-bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;color:var(--mut-d2);font-size:13px}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.22,1,.36,1) var(--d,0s),transform .85s cubic-bezier(.22,1,.36,1) var(--d,0s)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,1,.36,1) var(--d,0s),transform .8s cubic-bezier(.22,1,.36,1) var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 
-@media(max-width:900px){
-  .nav .links{display:none}
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
   .sec-head{grid-template-columns:1fr}
-  .c-notchs,.c-dock,.c-start,.c-themes,.c-ai{grid-column:span 12}
+  .feat-grid{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr}
-  .chip-float{display:none}
-  .sec{padding-top:80px}
+  .nav .links{display:none}
 }
-@media(max-width:560px){
-  .hero{padding-top:38px}
-  .show-frame{aspect-ratio:16/10}
-  .cta-band{margin-inline:14px;padding:74px 18px 64px}
-  .stats{gap:22px}
+@media(max-width:600px){
+  .feat-grid{grid-template-columns:1fr}
+  .sec{padding:72px 0}
+  .hero{padding-top:44px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -306,37 +213,34 @@ footer{padding:80px 0 42px;margin-top:90px;border-top:1px solid var(--line-soft)
     <a href="#install">Install</a>
     <a href="#faq">FAQ</a>
   </div>
-  <a class="btn btn-sm" href="https://github.com/MeerTech0/Pulse/releases/latest/download/Pulse-Setup-1.0.1.exe">
+  <a class="btn btn-green" href="https://github.com/MeerTech0/Pulse/releases/latest/download/Pulse-Setup-1.0.1.exe" style="padding:11px 22px;font-size:12.5px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><polyline points="5 12 12 19 19 12"/><line x1="4" y1="21" x2="20" y2="21"/></svg>
     Download
-    <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
   </a>
 </nav>
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
-  <div class="mini-brand rv">Pulse <span class="spark">✦</span> Your Desktop, Alive</div>
-  <img class="glossy rv" style="--d:.08s" src="assets/glossy.jpg" alt="Glossy violet 3D shapes">
-  <h1 class="rv" style="--d:.14s">Your desktop,<br>&amp; <span class="grad">alive.</span></h1>
-  <p class="sub rv" style="--d:.22s">Pulse replaces your taskbar with a physics-animated notch and dock. Music, calendar, file shelf and your real pinned apps — living at the top and bottom of your screen.</p>
-  <div class="ctas rv" style="--d:.3s">
-    <a class="btn" href="https://github.com/MeerTech0/Pulse/releases/latest/download/Pulse-Setup-1.0.1.exe">
-      Download for Windows
-      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><polyline points="5 12 12 19 19 12"/><line x1="4" y1="21" x2="20" y2="21"/></svg></span>
-    </a>
-    <a class="btn btn-ghost" href="https://github.com/MeerTech0/Pulse" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 1.28 1.06 2.54 0-.24.01-.53.01-1.08.38-.76 1.4.14 2.09 3.29 1.06 7.86.58 10.91-.57.31-.79.56-.79.56 5.57-1.52 7.86-5.83 7.86-10.91C23.5 5.65 18.35.5 12 .5z"/></svg>
-      View on GitHub
-    </a>
-  </div>
-  <div class="trust rv" style="--d:.38s">
-    <span>Windows &amp; Linux</span><i>✦</i><span>Free &amp; Open Source</span><i>✦</i><span>No Telemetry</span><i>✦</i><span>8 Languages</span>
-  </div>
-
-  <div class="hero-visual rv" style="--d:.25s" id="heroVisual">
-    <div class="glow"></div>
-    <div class="chip-float chip-island" data-depth="14"><img src="assets/island.webp" alt="Pulse notch"></div>
-    <div class="chip-float chip-dock" data-depth="-11"><img src="assets/dock.webp" alt="Pulse dock"></div>
-    <div class="screen-frame"><img src="assets/desktop.webp" alt="Pulse notch and dock on a Windows desktop"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow rv">Pulse — Windows &amp; Linux</span>
+      <h1 class="rv" style="--d:.08s">Your desktop,<br><span class="grn">alive.</span></h1>
+      <p class="sub rv" style="--d:.16s">Pulse replaces your taskbar with a physics-animated notch and dock. Music, calendar, file shelf and your real pinned apps — living at the top and bottom of your screen.</p>
+      <div class="ctas rv" style="--d:.24s">
+        <a class="btn btn-green" href="https://github.com/MeerTech0/Pulse/releases/latest/download/Pulse-Setup-1.0.1.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><polyline points="5 12 12 19 19 12"/><line x1="4" y1="21" x2="20" y2="21"/></svg>
+          Download for Windows
+        </a>
+        <a class="btn btn-outline" href="https://github.com/MeerTech0/Pulse" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="trust rv" style="--d:.32s">
+        <span>Free &amp; open source</span><i>✦</i><span>No telemetry</span><i>✦</i><span>8 languages</span>
+      </div>
+    </div>
+    <div class="rv" style="--d:.15s">
+      <div class="shot-frame"><img src="assets/desktop.webp" alt="Pulse notch and dock on a Windows desktop"></div>
+      <p class="shot-cap">Pulse on a real Windows desktop — notch up top, dock below.</p>
+    </div>
   </div>
 </header>
 
@@ -347,159 +251,131 @@ footer{padding:80px 0 42px;margin-top:90px;border-top:1px solid var(--line-soft)
   </div>
 </div>
 
-<!-- ============ FEATURES ============ -->
-<section class="sec" id="features">
+<!-- ============ FEATURES (light) ============ -->
+<section class="sec light" id="features">
   <div class="wrap">
     <div class="sec-head">
       <div class="rv">
-        <div class="eyebrow">Features</div>
-        <h2>Everything, in<br>one <span class="grad">island</span></h2>
+        <span class="eyebrow eyebrow-l">Features</span>
+        <h2>Everything, in<br>one island</h2>
       </div>
-      <div class="rv" style="--d:.1s">
-        <p>One spring-animated island at the top of your screen, one dock that replaces the taskbar.</p>
-        <p>Music, your calendar, a file shelf and a mascot that watches your AI agents — everything else just flows around them.</p>
-      </div>
+      <p class="rv" style="--d:.1s">One spring-animated island at the top of your screen, one dock that replaces the taskbar. Everything else just flows around them.</p>
     </div>
 
-    <div class="bento">
-      <article class="card c-notchs rv">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+    <div class="feat-grid">
+      <article class="feat rv">
+        <div class="num">01</div>
         <h3>The notch that does things</h3>
-        <p>Music with a visualizer, a Control Center you arrange yourself, battery &amp; weather status, a full calendar with to-dos — and a shelf you can drop files onto. Scroll on the notch to switch panels.</p>
-        <div class="shot"><img src="assets/island.webp" alt="Pulse notch close-up"></div>
+        <p>Music with a visualizer, a Control Center you arrange yourself, battery &amp; weather status, and a calendar with to-dos. Scroll on the notch to switch panels.</p>
       </article>
 
-      <article class="card c-dock rv" style="--d:.1s">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
-        <h3>A dock that replaces your taskbar</h3>
+      <article class="feat rv" style="--d:.08s">
+        <div class="num">02</div>
+        <h3>A dock that follows your taskbar</h3>
         <p>Mirrors your real taskbar — same pinned apps, same order — plus its own extra pins, attention dots, and per-monitor app lists.</p>
-        <div class="shot"><img src="assets/dock.webp" alt="Pulse dock close-up"></div>
       </article>
 
-      <article class="card c-start rv">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
+      <article class="feat rv" style="--d:.16s">
+        <div class="num">03</div>
         <h3>Start menu, your style</h3>
         <p>The Windows key opens Pulse's own Start — a menu that grows out of the dock, a full-screen live window list, or a search bar with commands like <span class="cmd">timer 10</span> and <span class="cmd">volume 30</span>.</p>
       </article>
 
-      <article class="card c-themes rv" style="--d:.1s">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div>
+      <article class="feat rv">
+        <div class="num">04</div>
         <h3>Themes &amp; your accent</h3>
         <p>Solid, frosted glass, liquid glass or Material You — with your own accent color, a winter theme, and a New Year countdown with fireworks.</p>
-        <div class="chips">
-          <span><i class="sw" style="background:#a78bfa"></i>Violet</span>
-          <span><i class="sw" style="background:#5ec8ff"></i>Sky</span>
-          <span><i class="sw" style="background:#e879f9"></i>Orchid</span>
-          <span><i class="sw" style="background:#b2f224"></i>Pulse lime</span>
-        </div>
       </article>
 
-      <article class="card c-ai rv" style="--d:.2s">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></div>
+      <article class="feat rv" style="--d:.08s">
+        <div class="num">05</div>
         <h3>AI agents, watched</h3>
-        <p>Turn on AI agents and the frog shows what your agent is doing — with Allow and Deny buttons right in the notch. Claude Code works out of the box.</p>
-        <div class="mascot-box"><img src="assets/mascot.svg" alt="Pulse frog mascot working">
-          <span class="cmd">agent is working…</span>
-        </div>
+        <p>Turn on AI agents and the frog mascot shows what your agent is doing — with Allow and Deny buttons right in the notch. Claude Code works out of the box.</p>
       </article>
 
-      <article class="card c-light rv">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"/><path d="M12.59 19.41A2 2 0 1 0 14 16H2"/><path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"/></svg></div>
-        <div class="grow">
-          <h3>Light &amp; private</h3>
-          <p>No telemetry, no ads, no accounts. Audio capture, cursor tracking and thumbnails pause themselves when nothing needs them — Pulse stays out of your way and off your screen over fullscreen games.</p>
-        </div>
-        <div class="stats">
-          <div><b>0</b><small>Trackers</small></div>
-          <div><b>8</b><small>Languages</small></div>
-          <div><b>&lt;20MB</b><small>Installer</small></div>
-          <div><b>GPL-3</b><small>Open source</small></div>
-        </div>
+      <article class="feat rv" style="--d:.16s">
+        <div class="num">06</div>
+        <h3>Light &amp; private</h3>
+        <p>No telemetry, no ads, no accounts. Capture and tracking pause when idle, and both notch and dock stay hidden over fullscreen games.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ SHOWCASE ============ -->
-<section class="sec" id="screenshots">
+<!-- ============ SCREENSHOTS (dark, full straight) ============ -->
+<section class="sec dark" id="screenshots">
   <div class="wrap">
     <div class="sec-head">
       <div class="rv">
-        <div class="eyebrow">Screenshots</div>
-        <h2>Real Pulse,<br>real <span class="grad">desktop</span></h2>
+        <span class="eyebrow">Screenshots</span>
+        <h2>Real Pulse,<br>real desktop</h2>
       </div>
-      <div class="rv" style="--d:.1s">
-        <p>No mockups — this is Pulse running on an actual Windows desktop.</p>
-        <p>Switch between views to see the notch and the dock up close.</p>
-      </div>
+      <p class="rv" style="--d:.1s">No mockups — these are Pulse running on an actual Windows desktop. The dock below, the notch above, nothing in between.</p>
     </div>
 
-    <div class="show-wrap">
-      <div class="tabs rv" role="tablist">
-        <button class="active" data-img="assets/desktop.webp" data-cap="The full picture — notch up top, dock below, and the Windows taskbar steps aside.">Desktop</button>
-        <button data-img="assets/island.webp" data-cap="Idle, the notch just shows the clock and frog. Hover — and it wakes up with music, controls and more.">The notch</button>
-        <button data-img="assets/dock.webp" data-cap="Your real taskbar, reborn: same pins, same order, spring physics and attention dots.">The dock</button>
+    <div class="shot-block rv">
+      <div class="row-head">
+        <h3>The Dock</h3>
+        <p>Your real taskbar, reborn — same pins, same order, spring physics and attention dots.</p>
       </div>
+      <div class="big-frame strip"><img src="assets/dock.webp" alt="Pulse dock full width"></div>
+    </div>
 
-      <div class="showcase rv" style="--d:.1s">
-        <div class="show-frame"><img id="showImg" src="assets/desktop.webp" alt="Pulse screenshot"></div>
-        <p class="show-cap" id="showCap">The full picture — notch up top, dock below, and the Windows taskbar steps aside.</p>
+    <div class="shot-block rv">
+      <div class="row-head">
+        <h3>The Notch</h3>
+        <p>Idle, it just shows the clock and the frog. Hover — and it wakes up with music, controls and more.</p>
       </div>
+      <div class="big-frame strip"><img src="assets/island.webp" alt="Pulse notch full width"></div>
     </div>
   </div>
 </section>
 
-<!-- ============ INSTALL ============ -->
-<section class="sec" id="install">
+<!-- ============ INSTALL (light) ============ -->
+<section class="sec light" id="install">
   <div class="wrap">
     <div class="sec-head">
       <div class="rv">
-        <div class="eyebrow">Install</div>
-        <h2>Alive in under<br>a <span class="grad">minute</span></h2>
+        <span class="eyebrow eyebrow-l">Install</span>
+        <h2>Alive in under<br>a minute</h2>
       </div>
-      <div class="rv" style="--d:.1s">
-        <p>One small installer. No accounts, no bundleware, no fuss.</p>
-        <p>Run it, and the notch and dock appear together while your taskbar steps aside.</p>
-      </div>
+      <p class="rv" style="--d:.1s">One small installer. No accounts, no bundleware, no fuss — and uninstalling always brings your taskbar back.</p>
     </div>
 
     <div class="steps">
-      <article class="card step rv">
+      <article class="step rv">
         <div class="num">01</div>
         <h3>Download the installer</h3>
         <p>Grab <b>Pulse-Setup-1.0.1.exe</b> from the <a href="https://github.com/MeerTech0/Pulse/releases/latest" target="_blank" rel="noopener">latest release</a> — every release ships with SHA256 checksums.</p>
       </article>
-      <article class="card step rv" style="--d:.1s">
+      <article class="step rv" style="--d:.1s">
         <div class="num">02</div>
         <h3>Run setup your way</h3>
         <p>Pick <b>Just me</b> or <b>All users</b> (asks for admin once). Pulse starts with a short splash — then the notch and dock appear together.</p>
       </article>
-      <article class="card step rv" style="--d:.2s">
+      <article class="step rv" style="--d:.2s">
         <div class="num">03</div>
         <h3>Updates itself</h3>
-        <p>A green dot on the notch means an update is ready. Auto Update in Settings keeps you current — and uninstalling always brings your taskbar back.</p>
+        <p>A green dot on the notch means an update is ready. Auto Update in Settings keeps you current, signed and automatic.</p>
       </article>
     </div>
 
     <div class="linux-note rv">
-      <p><b style="color:#fff">On Linux?</b> Pulse runs on X11 desktops like Cinnamon, MATE, Xfce and GNOME on Xorg. There's no binary yet — build it yourself in minutes.</p>
+      <p><b style="color:#131311">On Linux?</b> Pulse runs on X11 desktops like Cinnamon, MATE, Xfce and GNOME on Xorg. There's no binary yet — build it yourself in minutes.</p>
       <a href="https://github.com/MeerTech0/Pulse/blob/main/docs/linux.md" target="_blank" rel="noopener">Linux build guide →</a>
     </div>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section class="sec" id="faq">
+<!-- ============ FAQ (light) ============ -->
+<section class="sec light" id="faq" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
       <div class="rv">
-        <div class="eyebrow">FAQ</div>
-        <h2>Questions,<br><span class="grad">answered</span></h2>
+        <span class="eyebrow eyebrow-l">FAQ</span>
+        <h2>Questions,<br>answered</h2>
       </div>
-      <div class="rv" style="--d:.1s">
-        <p>Everything people usually ask before making Pulse part of their desktop.</p>
-        <p>Still curious? Open an issue on GitHub — Pulse is built in the open.</p>
-      </div>
+      <p class="rv" style="--d:.1s">Everything people usually ask before making Pulse part of their desktop. Still curious? Open an issue on GitHub.</p>
     </div>
 
     <div class="faq">
@@ -528,18 +404,18 @@ footer{padding:80px 0 42px;margin-top:90px;border-top:1px solid var(--line-soft)
 </section>
 
 <!-- ============ CTA ============ -->
-<div style="padding:0 24px">
-  <div class="cta-band rv" id="download">
-    <img class="frog" src="assets/logo-rounded.png" alt="Pulse logo">
-    <h2>Ready to feel<br>the <span class="grad">Pulse?</span></h2>
-    <p>Join your desktop's new heartbeat — a living notch, a smart dock, and a frog watching over it all.</p>
-    <a class="btn" href="https://github.com/MeerTech0/Pulse/releases/latest/download/Pulse-Setup-1.0.1.exe">
+<section class="cta">
+  <img class="frog rv" src="assets/logo-rounded.png" alt="Pulse logo">
+  <h2 class="rv" style="--d:.08s">Ready to feel<br>the <span class="grn">Pulse?</span></h2>
+  <p class="rv" style="--d:.16s">Join your desktop's new heartbeat — a living notch, a smart dock, and a frog watching over it all.</p>
+  <div class="rv" style="--d:.24s">
+    <a class="btn btn-green" href="https://github.com/MeerTech0/Pulse/releases/latest/download/Pulse-Setup-1.0.1.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><polyline points="5 12 12 19 19 12"/><line x1="4" y1="21" x2="20" y2="21"/></svg>
       Download Pulse 1.0.1
-      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><polyline points="5 12 12 19 19 12"/><line x1="4" y1="21" x2="20" y2="21"/></svg></span>
     </a>
-    <div class="fine">Free ✦ Windows ✦ ~20 MB ✦ GPL-3.0</div>
   </div>
-</div>
+  <div class="fine rv" style="--d:.3s">Free ✦ Windows ✦ ~20 MB ✦ GPL-3.0</div>
+</section>
 
 <!-- ============ FOOTER ============ -->
 <footer>
@@ -578,38 +454,17 @@ footer{padding:80px 0 42px;margin-top:90px;border-top:1px solid var(--line-soft)
 </footer>
 
 <script>
-// nav shadow on scroll
 const nav = document.getElementById('nav');
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24), {passive:true});
 
-// reveal on scroll
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-}), {threshold:.12});
+}), {threshold:.1});
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-// duplicate marquee track for seamless loop
 const track = document.getElementById('mtrack');
 track.innerHTML += track.innerHTML;
 
-// showcase tabs
-const showImg = document.getElementById('showImg'), showCap = document.getElementById('showCap');
-document.querySelectorAll('.tabs button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    if (btn.classList.contains('active')) return;
-    document.querySelector('.tabs button.active').classList.remove('active');
-    btn.classList.add('active');
-    showImg.classList.add('fading');
-    setTimeout(() => {
-      showImg.src = btn.dataset.img;
-      showImg.onload = () => showImg.classList.remove('fading');
-      setTimeout(() => showImg.classList.remove('fading'), 450);
-    }, 180);
-    showCap.textContent = btn.dataset.cap;
-  });
-});
-
-// faq accordion
 document.querySelectorAll('.faq-item').forEach(item => {
   const q = item.querySelector('.faq-q'), a = item.querySelector('.faq-a');
   q.addEventListener('click', () => {
@@ -620,21 +475,6 @@ document.querySelectorAll('.faq-item').forEach(item => {
     if (!open) { item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
   });
 });
-
-// hero chips gentle parallax
-const hv = document.getElementById('heroVisual');
-if (hv && matchMedia('(pointer:fine)').matches) {
-  const chips = hv.querySelectorAll('.chip-float');
-  hv.addEventListener('mousemove', e => {
-    const r = hv.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    chips.forEach(c => {
-      const d = +c.dataset.depth || 10;
-      c.style.translate = (x * d) + 'px ' + (y * d * .7) + 'px';
-    });
-  });
-  hv.addEventListener('mouseleave', () => chips.forEach(c => c.style.translate = '0px 0px'));
-}
 
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
